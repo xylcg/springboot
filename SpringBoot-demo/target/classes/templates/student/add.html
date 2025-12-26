@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>新增学生</title>
+</head>
+<body>
+<div>
+    <h2>新增学生</h2>
+    <form action="/student/save" method="post">
+        <div>
+            <label>学生姓名：</label>
+            <input type="text" name="name" required placeholder="请输入姓名">
+        </div>
+        <button type="submit">提交</button>
+        <a href="/student/list">返回列表</a>
+    </form>
+</div>
+</body>
+</html>

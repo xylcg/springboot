@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生列表</title>
+</head>
+<body>
+<div>
+    <h2>学生管理</h2>
+    <!-- 搜索框 -->
+    <form method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="输入姓名搜索">
+        <button type="submit">搜索</button>
+    </form>
+    <!-- 新增按钮 -->
+    <a href="/student/add">新增学生</a>
+    <!-- 学生列表 -->
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>姓名</th>
+            <th>操作</th>
+        </tr>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td>
+                <a th:href="@{/student/detail/{id}(id=${student.id})}">详情</a>
+                <a th:href="@{/student/edit/{id}(id=${student.id})}">修改</a>
+                <a th:href="@{/student/delete/{id}(id=${student.id})}" onclick="return confirm('确定删除？')">删除</a>
+            </td>
+        </tr>
+    </table>
+    <a href="/index">返回首页</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生详情</title>
+</head>
+<body>
+<div>
+    <h2>学生详情 - [[${student.name}]]</h2>
+    <p>学生ID：[[${student.id}]]</p>
+    <p>创建时间：[[${student.createTime}]]</p>
+
+    <h3>成绩列表</h3>
+    <a th:href="@{/score/add/{studentId}(studentId=${student.id})}">新增成绩</a>
+    <table border="1" th:if="${not #lists.isEmpty(student.scores)}">
+        <tr>
+            <th>课程名称</th>
+            <th>分数</th>
+            <th>操作</th>
+        </tr>
+        <tr th:each="score : ${student.scores}">
+            <td th:text="${score.courseName}"></td>
+            <td th:text="${score.score}"></td>
+            <td>
+                <a th:href="@{/score/edit/{id}(id=${score.id})}">修改</a>
+                <a th:href="@{/score/delete/{id}/{studentId}(id=${score.id},studentId=${student.id})}"
+                   onclick="return confirm('确定删除该成绩吗？')">删除</a>
+            </td>
+        </tr>
+    </table>
+    <p th:if="${#lists.isEmpty(student.scores)}">暂无成绩</p>
+
+    <a href="/student/list">返回学生列表</a>
+</div>
+</body>
+</html>
